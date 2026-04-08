@@ -19,8 +19,6 @@ class StudentFactory extends Factory
     {
         return [
             'name' => $this->faker->name(),
-            'email' => $this->faker->unique()->safeEmail(),
-            'password' => bcrypt('password'),
             'nisn' => $this->faker->unique()->numerify('##########'),
             'date_of_birth' => $this->faker->date(),
             'gender' => $this->faker->randomElement(Gender::cases()),

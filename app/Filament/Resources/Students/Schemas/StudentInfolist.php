@@ -18,8 +18,6 @@ class StudentInfolist
                     ->schema([
                         TextEntry::make('name')
                             ->label('Nama Siswa'),
-                        TextEntry::make('email')
-                            ->label('Email'),
                         TextEntry::make('nisn')
                             ->label('NISN')
                             ->placeholder('-'),

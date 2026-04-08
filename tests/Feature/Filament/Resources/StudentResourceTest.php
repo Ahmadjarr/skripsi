@@ -34,8 +34,6 @@ it('shows student records in the table', function () {
 it('can create a student', function () {
     $payload = [
         'name' => 'Siswa Baru',
-        'email' => 'siswa-baru@example.com',
-        'password' => 'PasswordSiswa123!',
         'nisn' => Str::random(10),
         'date_of_birth' => '2008-05-15',
         'address' => 'Alamat Lengkap',
@@ -46,10 +44,9 @@ it('can create a student', function () {
         ->call('create')
         ->assertHasNoFormErrors();
 
-    $studentUser = User::query()->where('email', $payload['email'])->first();
+    $studentUser = User::query()->where('nisn', $payload['nisn'])->first();
 
     expect($studentUser)->not()->toBeNull();
-    expect(Hash::check($payload['password'], $studentUser->password))->toBeTrue();
     expect($studentUser->address)->toEqual('Alamat Lengkap');
     expect($studentUser->date_of_birth)->toEqual('2008-05-15');
 });
@@ -57,13 +54,10 @@ it('can create a student', function () {
 it('can update a student', function () {
     $student = Student::factory()->create([
         'name' => 'Siswa Lama',
-        'email' => 'lama@example.com',
     ]);
 
     $updates = [
         'name' => 'Siswa Perbaruan',
-        'email' => 'baru@example.com',
-        'password' => 'SandiBaru123!',
     ];
 
     Livewire::test(EditStudent::class, ['record' => $student->getKey()])
@@ -74,15 +68,12 @@ it('can update a student', function () {
     $fresh = $student->refresh();
 
     expect($fresh->name)->toEqual('Siswa Perbaruan');
-    expect($fresh->email)->toEqual('baru@example.com');
-    expect(Hash::check($updates['password'], $fresh->password))->toBeTrue();
 });
 
 it('can view student details', function () {
-    $student = Student::factory()->create(['email' => 'view-student@example.com']);
+    $student = Student::factory()->create();
 
     Livewire::test(ViewStudent::class, ['record' => $student->getKey()])
-        ->assertSet('record.email', 'view-student@example.com')
         ->assertActionExists('edit');
 });
 
