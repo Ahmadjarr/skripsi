@@ -16,6 +16,7 @@ class AdminLogin extends BaseLogin
         return [
             $this->getAuthenticateFormAction(),
             $this->getParentLoginAction(),
+            $this->getBackToHomeAction(),
         ];
     }
 
@@ -24,6 +25,15 @@ class AdminLogin extends BaseLogin
         return Action::make('parentLogin')
             ->label('Masuk sebagai Orang Tua')
             ->url(Filament::getPanel('parent')?->getLoginUrl() ?? url('/parent/login'))
+            ->color('gray')
+            ->outlined();
+    }
+
+    protected function getBackToHomeAction(): Action
+    {
+        return Action::make('backToHome')
+            ->label('Kembali ke Halaman Utama')
+            ->url(url('/'))
             ->color('gray')
             ->outlined();
     }
